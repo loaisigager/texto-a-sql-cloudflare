@@ -1,0 +1,24 @@
+name = "texto-a-sql-cloudflare"
+main = ".open-next/worker.js"
+compatibility_date = "2026-03-30"
+compatibility_flags = ["nodejs_compat", "global_fetch_strictly_public"]
+
+[assets]
+directory = ".open-next/assets"
+binding = "ASSETS"
+
+# KV Namespace
+[[kv_namespaces]]
+binding = "SCHEMA_CACHE"
+id = "PEGAR_AQUI_EL_ID_DEL_KV"  # npx wrangler kv namespace create SCHEMA_CACHE
+
+# D1 Database
+[[d1_databases]]
+binding = "DB"
+database_name = "texto_a_sql"
+database_id = "PEGAR_AQUI_EL_ID_DE_D1"  # npx wrangler d1 create texto_a_sql
+
+# AI Binding
+[ai]
+binding = "AI"
+ai_gateway_id = "mygateway"

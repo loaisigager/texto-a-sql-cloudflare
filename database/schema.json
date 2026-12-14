@@ -1,0 +1,94 @@
+{
+  "tables": [
+    {
+      "name": "categorias",
+      "columns": [
+        {"name": "id", "type": "integer"},
+        {"name": "nombre", "type": "varchar"},
+        {"name": "created_at", "type": "datetime"},
+        {"name": "updated_at", "type": "datetime"}
+      ]
+    },
+    {
+      "name": "products",
+      "columns": [
+        {"name": "id", "type": "integer"},
+        {"name": "producto_id", "type": "integer"},
+        {"name": "nombre", "type": "varchar"},
+        {"name": "descripcion", "type": "text"},
+        {"name": "precio_por_libraventa", "type": "numeric"},
+        {"name": "tipo", "type": "varchar"},
+        {"name": "categoria_id", "type": "integer"},
+        {"name": "tipo_producto", "type": "text"},
+        {"name": "created_at", "type": "datetime"},
+        {"name": "updated_at", "type": "datetime"}
+      ]
+    },
+    {
+      "name": "customers",
+      "columns": [
+        {"name": "id", "type": "integer"},
+        {"name": "nombre", "type": "varchar"},
+        {"name": "direccion", "type": "varchar"},
+        {"name": "telefono", "type": "varchar"},
+        {"name": "created_at", "type": "datetime"},
+        {"name": "updated_at", "type": "datetime"}
+      ]
+    },
+    {
+      "name": "ventas",
+      "columns": [
+        {"name": "id", "type": "integer"},
+        {"name": "fecha", "type": "date"},
+        {"name": "total", "type": "numeric"},
+        {"name": "created_at", "type": "datetime"},
+        {"name": "updated_at", "type": "datetime"},
+        {"name": "customer_id", "type": "integer"},
+        {"name": "payment_method", "type": "varchar"},
+        {"name": "subtotal", "type": "numeric"},
+        {"name": "tax_iva", "type": "numeric"},
+        {"name": "tax_luxury", "type": "numeric"},
+        {"name": "tax_municipality", "type": "numeric"},
+        {"name": "tax_total", "type": "numeric"},
+        {"name": "total_with_tax", "type": "numeric"}
+      ]
+    },
+    {
+      "name": "inventories",
+      "columns": [
+        {"name": "id", "type": "integer"},
+        {"name": "producto_id", "type": "integer"},
+        {"name": "categoria_id", "type": "integer"},
+        {"name": "proveedores", "type": "varchar"},
+        {"name": "factura_compra", "type": "varchar"},
+        {"name": "fecha_compra", "type": "date"},
+        {"name": "costo_compra", "type": "numeric"},
+        {"name": "cantidad_libras", "type": "numeric"},
+        {"name": "cantidad_paquetes", "type": "numeric"},
+        {"name": "cantidad_unidades", "type": "numeric"},
+        {"name": "peso_por_paquete", "type": "numeric"},
+        {"name": "precio_por_paquete", "type": "numeric"},
+        {"name": "precio_por_libra", "type": "numeric"},
+        {"name": "existencia", "type": "numeric"},
+        {"name": "created_at", "type": "datetime"},
+        {"name": "updated_at", "type": "datetime"}
+      ]
+    },
+    {
+      "name": "detalle_venta",
+      "columns": [
+        {"name": "id", "type": "integer"},
+        {"name": "venta_id", "type": "integer"},
+        {"name": "producto_id", "type": "integer"},
+        {"name": "cantidad", "type": "numeric"},
+        {"name": "precio_unitario", "type": "numeric"},
+        {"name": "pago", "type": "text"},
+        {"name": "created_at", "type": "datetime"},
+        {"name": "updated_at", "type": "datetime"},
+        {"name": "descuento", "type": "numeric"},
+        {"name": "motivo_descuento", "type": "varchar"},
+        {"name": "inventory_id", "type": "integer"}
+      ]
+    }
+  ]
+}
